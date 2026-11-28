@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" width="240" height="52">
+  <defs>
+    <linearGradient id="pgGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1546C8" />
+      <stop offset="100%" stop-color="#0B2A6F" />
+    </linearGradient>
+  </defs>
+  <!-- Mark / Monogram Badge -->
+  <g transform="translate(4, 4)">
+    <rect width="44" height="44" rx="10" fill="url(#pgGrad1)" />
+    <rect x="1.5" y="1.5" width="41" height="41" rx="8.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1" />
+    <text x="22" y="30" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.5">PG</text>
+    <circle cx="34" cy="12" r="3" fill="#38BDF8" />
+  </g>
+  <!-- Text Brand -->
+  <text x="58" y="28" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="800" fill="#0B2A6F" letter-spacing="-0.2">PG SOLUTION</text>
+  <text x="58" y="42" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="#1546C8" letter-spacing="1.8">BUSINESS SERVICES</text>
+</svg>
