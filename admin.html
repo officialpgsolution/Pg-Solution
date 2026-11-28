@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PG SOLUTION – Admin &amp; Services Customization Portal</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background-color: #F8FAFC;
+    }
+    .admin-header {
+      background-color: var(--color-dark);
+      color: #FFFFFF;
+      padding: 16px 0;
+      border-bottom: 2px solid var(--color-primary);
+    }
+    .admin-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .admin-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .admin-badge {
+      background-color: #38BDF8;
+      color: #071D4D;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+    }
+    .admin-nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .admin-container {
+      max-width: 1180px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+    }
+    .admin-hero-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+      border: 1px solid rgba(21, 70, 200, 0.15);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--color-border);
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .admin-tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 18px;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .admin-tab-btn.is-active {
+      color: var(--color-primary);
+      border-bottom: 3px solid var(--color-primary);
+      background-color: #FFFFFF;
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.is-active {
+      display: block;
+    }
+    .admin-card {
+      background-color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .form-grid-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+    .admin-save-bar {
+      position: sticky;
+      bottom: 20px;
+      background-color: var(--color-dark);
+      color: #FFFFFF;
+      padding: 16px 24px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 30px rgba(11, 42, 111, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      z-index: 1000;
+      margin-top: 32px;
+    }
+    .alert-banner {
+      background-color: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .video-item-row {
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <div class="admin-title-group">
+        <a href="index.html">
+          <img src="images/logo-white.svg" alt="PG SOLUTION" width="180" height="40">
+        </a>
+        <span class="admin-badge">Admin Customization Portal</span>
+      </div>
+      <div class="admin-nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm" target="_blank">Preview Website ↗</a>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-top-save">Save &amp; Apply Live</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-container">
+
+    <div class="alert-banner" id="admin-alert">
+      ✓ Changes successfully saved to your browser! Live preview is updated.
+    </div>
+
+    <!-- Hero Introduction -->
+    <div class="admin-hero-card">
+      <h2 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--color-dark); margin-bottom: 6px;">
+        Backend Customization Dashboard
+      </h2>
+      <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+        Easily update your service prices, delivery timelines, payment gateway links, YouTube client video proofs, T+0 settlements, and terms.
+        <strong>1-Click Live Save:</strong> Changes take effect immediately in your browser, and you can also download the updated <code>products-data.js</code> file!
+      </p>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="admin-tabs">
+      <button type="button" class="admin-tab-btn is-active" data-tab="tab-services">Services &amp; Pricing</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-videos">Client Video Approvals</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-t0">T+0 Settlement Reviews</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-partners">Partner Gateways</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-export">Export / Download Code</button>
+    </div>
+
+    <!-- TAB 1: Services & Pricing Editor -->
+    <div class="tab-pane is-active" id="tab-services">
+      <div class="admin-card">
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label for="service-selector" class="form-label" style="font-size: 1.05rem;">Select Service to Edit:</label>
+          <select id="service-selector" class="form-control" style="font-weight: 700; font-size: 1rem; padding: 12px;">
+            <option value="payment-gateway">1. Payment Gateway Setup &amp; Activation</option>
+            <option value="website-designing">2. Website Designing &amp; Development</option>
+            <option value="gst-registration">3. GST Registration &amp; Guidance</option>
+            <option value="udyam-registration">4. Udyam (MSME) Registration</option>
+            <option value="iec-registration">5. IEC (Import Export Code) Registration</option>
+            <option value="sole-proprietorship">6. Sole Proprietorship Registration</option>
+            <option value="private-limited">7. Private Limited Company Incorporation</option>
+            <option value="business-consultancy">8. Business Consultancy &amp; Advisory</option>
+          </select>
+        </div>
+
+        <form id="service-edit-form">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="edit-service-title" class="form-label">Service Title</label>
+              <input type="text" id="edit-service-title" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="edit-service-badge" class="form-label">Card Badge / Highlight</label>
+              <input type="text" id="edit-service-badge" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="edit-service-price" class="form-label">Offer / Selling Price (₹)</label>
+              <input type="number" id="edit-service-price" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="edit-service-original-price" class="form-label">Regular MRP Price (₹)</label>
+              <input type="number" id="edit-service-original-price" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="edit-service-delivery" class="form-label">Delivery Timeline</label>
+              <input type="text" id="edit-service-delivery" class="form-control" placeholder="e.g. 24 to 72 Working Hours" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-service-gateway-url" class="form-label">
+              Integrated Payment Gateway URL (Razorpay Payment Link / Cashfree / Stripe)
+            </label>
+            <input type="url" id="edit-service-gateway-url" class="form-control" placeholder="https://rzp.io/l/your-payment-link" required>
+            <span class="detail-hint" style="font-size: 0.8rem; color: var(--color-primary); margin-top: 4px; display: block;">
+              💡 When customers click 'Pay Online' or 'Buy Now', they will be redirected to this URL.
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-service-short-desc" class="form-label">Short Description (Appears on Service Cards)</label>
+            <textarea id="edit-service-short-desc" rows="2" class="form-control" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-service-full-desc" class="form-label">Full Overview (Appears on Product Details Page)</label>
+            <textarea id="edit-service-full-desc" rows="3" class="form-control" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-service-offers" class="form-label">Active Bonus Offers (One per line)</label>
+            <textarea id="edit-service-offers" rows="3" class="form-control"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-service-docs" class="form-label">Required Documents Checklist (One per line)</label>
+            <textarea id="edit-service-docs" rows="3" class="form-control"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-service-terms" class="form-label">Specific Terms &amp; Conditions (One per line)</label>
+            <textarea id="edit-service-terms" rows="3" class="form-control"></textarea>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 2: Client Video Approvals -->
+    <div class="tab-pane" id="tab-videos">
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-dark); margin-bottom: 8px;">
+          Manage Client Video Approvals (YouTube Embeds)
+        </h3>
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 20px;">
+          Paste your YouTube video IDs (the part after <code>v=</code> or <code>youtu.be/</code>, e.g. <code>dQw4w9WgXcQ</code>) to show live video reviews.
+        </p>
+
+        <div id="video-approvals-editor-list">
+          <!-- Dynamically Populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Instant + T+0 Settlement Reviews -->
+    <div class="tab-pane" id="tab-t0">
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-dark); margin-bottom: 8px;">
+          Manage Instant + T+0 Settlement Reviews
+        </h3>
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 20px;">
+          Embed videos from merchants praising your fast same-day T+0 settlement onboarding.
+        </p>
+
+        <div id="t0-reviews-editor-list">
+          <!-- Dynamically Populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Certified Partner Gateways -->
+    <div class="tab-pane" id="tab-partners">
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-dark); margin-bottom: 8px;">
+          Payment Gateway Partners in Moving Marquee
+        </h3>
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 20px;">
+          These 8 partner gateways scroll continuously across the homepage marquee:
+        </p>
+
+        <div class="form-grid-2" id="partners-editor-list">
+          <!-- Dynamically Populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: Export / Download Code -->
+    <div class="tab-pane" id="tab-export">
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-dark); margin-bottom: 8px;">
+          Save &amp; Export Your Updated Code
+        </h3>
+        <p style="font-size: 0.92rem; color: var(--color-text-muted); margin-bottom: 18px;">
+          Want to permanently save all your edits so they stay even if browser cache is cleared? Click the button below to download the updated <code>products-data.js</code> file and replace it in your website folder:
+        </p>
+        <button type="button" class="btn btn-primary" id="btn-download-js">
+          ⬇️ Download Updated products-data.js
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-reset-defaults" style="margin-left: 10px;">
+          Reset to Factory Defaults
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Save Bar -->
+    <div class="admin-save-bar">
+      <div>
+        <strong>Ready to update?</strong>
+        <span style="font-size: 0.85rem; color: #CBD5E1; display: block;">Saves all pricing, timelines, gateway links, and videos live.</span>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn btn-whatsapp" id="btn-bottom-save">
+          ✓ Save &amp; Apply Changes Live
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Load Product Data & Admin Logic -->
+  <script src="products-data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let currentData = Object.assign({}, window.PRODUCTS_DATA);
+      let currentVideos = [].concat(window.VIDEO_APPROVALS || []);
+      let currentT0 = [].concat(window.T0_SETTLEMENT_REVIEWS || []);
+      let currentPartners = [].concat(window.PARTNER_GATEWAYS || []);
+
+      // Tab Switching
+      const tabBtns = document.querySelectorAll(".admin-tab-btn");
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach(b => b.classList.remove("is-active"));
+          document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const targetTab = btn.getAttribute("data-tab");
+          const pane = document.getElementById(targetTab);
+          if (pane) pane.classList.add("is-active");
+        });
+      });
+
+      // Service Selector
+      const selector = document.getElementById("service-selector");
+      const titleInput = document.getElementById("edit-service-title");
+      const badgeInput = document.getElementById("edit-service-badge");
+      const priceInput = document.getElementById("edit-service-price");
+      const origPriceInput = document.getElementById("edit-service-original-price");
+      const deliveryInput = document.getElementById("edit-service-delivery");
+      const gatewayInput = document.getElementById("edit-service-gateway-url");
+      const shortDescInput = document.getElementById("edit-service-short-desc");
+      const fullDescInput = document.getElementById("edit-service-full-desc");
+      const offersInput = document.getElementById("edit-service-offers");
+      const docsInput = document.getElementById("edit-service-docs");
+      const termsInput = document.getElementById("edit-service-terms");
+
+      function loadServiceForm(serviceId) {
+        const prod = currentData[serviceId];
+        if (!prod) return;
+
+        titleInput.value = prod.title || "";
+        badgeInput.value = prod.badge || "";
+        priceInput.value = prod.price || 0;
+        origPriceInput.value = prod.originalPrice || 0;
+        deliveryInput.value = prod.deliveryTime || "";
+        gatewayInput.value = prod.paymentGatewayUrl || "";
+        shortDescInput.value = prod.shortDesc || "";
+        fullDescInput.value = prod.fullDesc || "";
+        offersInput.value = (prod.offers || []).join("\n");
+        docsInput.value = (prod.docs || []).join("\n");
+        termsInput.value = (prod.terms || []).join("\n");
+      }
+
+      function syncCurrentFormToData() {
+        const serviceId = selector.value;
+        if (!currentData[serviceId]) return;
+
+        const price = parseInt(priceInput.value, 10) || 0;
+        const origPrice = parseInt(origPriceInput.value, 10) || 0;
+        const discount = origPrice > price ? `${Math.round(((origPrice - price) / origPrice) * 100)}% OFF` : "Best Value";
+
+        currentData[serviceId].title = titleInput.value.trim();
+        currentData[serviceId].badge = badgeInput.value.trim();
+        currentData[serviceId].price = price;
+        currentData[serviceId].originalPrice = origPrice;
+        currentData[serviceId].priceDisplay = `₹${price.toLocaleString("en-IN")}`;
+        currentData[serviceId].originalPriceDisplay = `₹${origPrice.toLocaleString("en-IN")}`;
+        currentData[serviceId].discountPercent = discount;
+        currentData[serviceId].deliveryTime = deliveryInput.value.trim();
+        currentData[serviceId].paymentGatewayUrl = gatewayInput.value.trim();
+        currentData[serviceId].shortDesc = shortDescInput.value.trim();
+        currentData[serviceId].fullDesc = fullDescInput.value.trim();
+        currentData[serviceId].offers = offersInput.value.split("\n").map(s => s.trim()).filter(Boolean);
+        currentData[serviceId].docs = docsInput.value.split("\n").map(s => s.trim()).filter(Boolean);
+        currentData[serviceId].terms = termsInput.value.split("\n").map(s => s.trim()).filter(Boolean);
+      }
+
+      selector.addEventListener("change", () => {
+        syncCurrentFormToData();
+        loadServiceForm(selector.value);
+      });
+
+      // Load initial service
+      loadServiceForm(selector.value);
+
+      // Render Video Approvals Editor
+      const videoListEl = document.getElementById("video-approvals-editor-list");
+      function renderVideoEditor() {
+        if (!videoListEl) return;
+        videoListEl.innerHTML = "";
+        currentVideos.forEach((v, idx) => {
+          const div = document.createElement("div");
+          div.className = "video-item-row";
+          div.innerHTML = `
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Video Title</label>
+                <input type="text" class="form-control v-title" value="${v.title}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Merchant Name &amp; Business</label>
+                <input type="text" class="form-control v-merchant" value="${v.merchant}">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">YouTube Video ID (e.g. dQw4w9WgXcQ)</label>
+                <input type="text" class="form-control v-yt" value="${v.youtubeId}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Gateway Approved Tag</label>
+                <input type="text" class="form-control v-badge" value="${v.resultBadge}">
+              </div>
+            </div>
+          `;
+          videoListEl.appendChild(div);
+        });
+      }
+      renderVideoEditor();
+
+      // Render T+0 Reviews Editor
+      const t0ListEl = document.getElementById("t0-reviews-editor-list");
+      function renderT0Editor() {
+        if (!t0ListEl) return;
+        t0ListEl.innerHTML = "";
+        currentT0.forEach((v, idx) => {
+          const div = document.createElement("div");
+          div.className = "video-item-row";
+          div.innerHTML = `
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Review Headline</label>
+                <input type="text" class="form-control t0-title" value="${v.title}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Merchant &amp; City</label>
+                <input type="text" class="form-control t0-merchant" value="${v.merchant}">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">YouTube Video ID</label>
+                <input type="text" class="form-control t0-yt" value="${v.youtubeId}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Settlement Tag</label>
+                <input type="text" class="form-control t0-badge" value="${v.resultBadge}">
+              </div>
+            </div>
+          `;
+          t0ListEl.appendChild(div);
+        });
+      }
+      renderT0Editor();
+
+      // Render Partners Editor
+      const partnersListEl = document.getElementById("partners-editor-list");
+      if (partnersListEl) {
+        partnersListEl.innerHTML = "";
+        currentPartners.forEach(p => {
+          const div = document.createElement("div");
+          div.className = "form-group";
+          div.innerHTML = `
+            <label class="form-label">${p.name}</label>
+            <input type="text" class="form-control p-badge" data-id="${p.id}" value="${p.badge}">
+          `;
+          partnersListEl.appendChild(div);
+        });
+      }
+
+      // Save Function
+      function saveAllData() {
+        syncCurrentFormToData();
+
+        // Sync Video Approvals
+        const vRows = document.querySelectorAll("#video-approvals-editor-list .video-item-row");
+        vRows.forEach((row, i) => {
+          if (currentVideos[i]) {
+            currentVideos[i].title = row.querySelector(".v-title").value.trim();
+            currentVideos[i].merchant = row.querySelector(".v-merchant").value.trim();
+            currentVideos[i].youtubeId = row.querySelector(".v-yt").value.trim();
+            currentVideos[i].resultBadge = row.querySelector(".v-badge").value.trim();
+          }
+        });
+
+        // Sync T+0 Reviews
+        const t0Rows = document.querySelectorAll("#t0-reviews-editor-list .video-item-row");
+        t0Rows.forEach((row, i) => {
+          if (currentT0[i]) {
+            currentT0[i].title = row.querySelector(".t0-title").value.trim();
+            currentT0[i].merchant = row.querySelector(".t0-merchant").value.trim();
+            currentT0[i].youtubeId = row.querySelector(".t0-yt").value.trim();
+            currentT0[i].resultBadge = row.querySelector(".t0-badge").value.trim();
+          }
+        });
+
+        // Sync Partners
+        document.querySelectorAll(".p-badge").forEach(input => {
+          const id = input.getAttribute("data-id");
+          const item = currentPartners.find(p => p.id === id);
+          if (item) item.badge = input.value.trim();
+        });
+
+        // Save to localStorage
+        localStorage.setItem("pg_custom_products_data", JSON.stringify(currentData));
+        localStorage.setItem("pg_custom_video_approvals", JSON.stringify(currentVideos));
+        localStorage.setItem("pg_custom_t0_reviews", JSON.stringify(currentT0));
+        localStorage.setItem("pg_custom_partner_gateways", JSON.stringify(currentPartners));
+
+        const alertEl = document.getElementById("admin-alert");
+        if (alertEl) {
+          alertEl.style.display = "block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(() => { alertEl.style.display = "none"; }, 4000);
+        }
+      }
+
+      document.getElementById("btn-top-save").addEventListener("click", saveAllData);
+      document.getElementById("btn-bottom-save").addEventListener("click", saveAllData);
+
+      // Reset Defaults
+      document.getElementById("btn-reset-defaults").addEventListener("click", () => {
+        if (confirm("Are you sure you want to reset all customizations to original defaults?")) {
+          localStorage.removeItem("pg_custom_products_data");
+          localStorage.removeItem("pg_custom_video_approvals");
+          localStorage.removeItem("pg_custom_t0_reviews");
+          localStorage.removeItem("pg_custom_partner_gateways");
+          location.reload();
+        }
+      });
+
+      // Download products-data.js File
+      document.getElementById("btn-download-js").addEventListener("click", () => {
+        saveAllData();
+        const fileContent = `/**
+ * PG SOLUTION - Updated Products & Business Data
+ * Exported from Admin Portal on ${new Date().toLocaleString()}
+ */
+
+const DEFAULT_PARTNER_GATEWAYS = ${JSON.stringify(currentPartners, null, 2)};
+const DEFAULT_VIDEO_APPROVALS = ${JSON.stringify(currentVideos, null, 2)};
+const DEFAULT_T0_REVIEWS = ${JSON.stringify(currentT0, null, 2)};
+const DEFAULT_UNFILTERED_CONVERSATIONS = ${JSON.stringify(window.UNFILTERED_CONVERSATIONS || [], null, 2)};
+const DEFAULT_SITE_TERMS = ${JSON.stringify(window.SITE_TERMS_CONDITIONS || [], null, 2)};
+const DEFAULT_PRODUCTS_DATA = ${JSON.stringify(currentData, null, 2)};
+
+function getLiveProductsData() {
+  try {
+    const custom = localStorage.getItem("pg_custom_products_data");
+    if (custom) return Object.assign({}, DEFAULT_PRODUCTS_DATA, JSON.parse(custom));
+  } catch (e) {}
+  return DEFAULT_PRODUCTS_DATA;
+}
+
+window.PRODUCTS_DATA = getLiveProductsData();
+window.PARTNER_GATEWAYS = DEFAULT_PARTNER_GATEWAYS;
+window.VIDEO_APPROVALS = DEFAULT_VIDEO_APPROVALS;
+window.T0_SETTLEMENT_REVIEWS = DEFAULT_T0_REVIEWS;
+window.UNFILTERED_CONVERSATIONS = DEFAULT_UNFILTERED_CONVERSATIONS;
+window.SITE_TERMS_CONDITIONS = DEFAULT_SITE_TERMS;
+`;
+        const blob = new Blob([fileContent], { type: "application/javascript" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "products-data.js";
+        a.click();
+      });
+    });
+  </script>
+</body>
+</html>
